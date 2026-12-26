@@ -1,0 +1,32 @@
+{
+  "name": "gamav-pki-toolkit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local-first PKI lab, certificate authority manager, PKCS#12 packager and PDF signing workspace.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "server": "node server/index.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "node --check src/main.js && node --check src/pki.js && node --check src/pdf-verify.js && node --check src/revocation.js && node --check server/index.mjs"
+  },
+  "dependencies": {
+    "@signpdf/placeholder-pdf-lib": "4.1.0",
+    "@signpdf/signer-p12": "4.1.0",
+    "@signpdf/signpdf": "4.1.0",
+    "@signpdf/utils": "4.1.0",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "node-forge": "1.3.1",
+    "pdf-lib": "^1.17.1",
+    "asn1js": "4.1.0",
+    "pkijs": "4.0.1"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
