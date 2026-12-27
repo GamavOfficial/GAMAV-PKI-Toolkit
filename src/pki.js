@@ -75,7 +75,7 @@ function issueX509({ publicKey, subject, issuerCert, signerPrivateKey, kind, day
     { name: 'basicConstraints', critical: true, cA: isCA, ...(isCA ? { pathLenConstraint: pathLen } : {}) },
     { name: 'keyUsage', critical: true, ...(isCA ? { keyCertSign: true, cRLSign: true } : { digitalSignature: true, nonRepudiation: true }) },
     { name: 'subjectKeyIdentifier' },
-    { name: 'authorityKeyIdentifier', keyIdentifier: true }
+    { name: 'authorityKeyIdentifier', keyIdentifier: (issuerCert || cert).generateSubjectKeyIdentifier().getBytes() }
   ];
   if (!isCA && email) {
     extensions.push({ name: 'subjectAltName', altNames: [{ type: 1, value: email }] });
